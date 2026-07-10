@@ -1,0 +1,11 @@
+# From-scratch conditional EDM (pixel-space 64px)
+# torch/torchvision come from an NGC CUDA container (tested: torch 2.7.0+cu126,
+# torchvision 0.22.0+cu126). Pinned loosely for reproducibility.
+torch>=2.0
+torchvision>=0.15
+numpy
+scipy
+pillow
+tqdm
+open_clip_torch>=2.20
+# NOTE: NOT using diffusers / accelerate (from-scratch compliance).

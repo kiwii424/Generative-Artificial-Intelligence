@@ -1,0 +1,18 @@
+# Local-only material (not part of the public portfolio)
+.local/
+
+# Large data / artifacts distributed via GitHub Release, not tracked
+dataset/
+reference/
+outputs/
+generated_images/
+submission/
+
+# Python / OS cruft
+__pycache__/
+.DS_Store
+
+# Archives and model weights
+*.zip
+*.pt
+*.pth

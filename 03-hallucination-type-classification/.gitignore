@@ -1,0 +1,25 @@
+# Local-only working files (context, notes, source PDFs)
+.local/
+
+# Large artifacts and archives
+main.zip
+*.zip
+
+# Data and caches
+dataset/
+data_cache/
+
+# Model checkpoints and adapters
+adapter_checkpoint/
+checkpoints/
+
+# Run outputs and logs
+logs/
+outputs/
+
+# Python / environment
+__pycache__/
+.venv/
+
+# OS
+.DS_Store

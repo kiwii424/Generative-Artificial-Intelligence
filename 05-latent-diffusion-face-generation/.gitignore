@@ -1,0 +1,23 @@
+# --- large data / generated artifacts (distributed via GitHub Release) ---
+public_data/
+gen/
+outputs/
+ref/*.npy
+
+# --- data-curation pipeline: keep the code, drop the crawled data ---
+crawl/*
+!crawl/*.py
+
+# --- third-party / local-only ---
+face-crop-plus/
+.local/
+
+# --- archives / weights ---
+*.zip
+*.pt
+*.ckpt
+
+# --- python / os ---
+__pycache__/
+*.pyc
+.DS_Store

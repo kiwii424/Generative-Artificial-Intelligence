@@ -1,9 +1,33 @@
+# macOS
 .DS_Store
-CLAUDE.md
-.claude 
+
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets
 .env
+!.env.example
+
+# Editor / agent local files
+.claude/
+CLAUDE.md
+
 # Large local artifacts
 *.zip
 *.safetensors
+*.pt
+*.pth
+*.ckpt
 adapter_checkpoint/
 data_cache/
+.terraform/
+.terraform.lock.hcl
+
+# Local-only material (task specs, archives, private answer keys)
+.local/
+.archive/

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Training outputs / artifacts
+fine_tune_*/
+outputs/
+logs/
+saved_models/
+checkpoints/
+*.ckpt
+*.safetensors
+plots/
+submission.csv
+val_error_report.csv
+
+# Environments
+.venv/
+venv/
+env/
