@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="606" height="321" viewBox="0 0 606 321" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 111.5 45.2 L 139.5 45.2" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 360.5 45.2 L 388.5 45.2" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 164.0 141.8 L 192.0 141.8" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 397.2 141.8 L 425.2 141.8" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 242.4 246.0 L 270.4 246.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 398.8 246.0 L 426.8 246.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 477.5 70.5 L 477.5 93.5 L 295.6 93.5 L 295.6 114.5" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 506.7 167.0 L 506.7 190.0 L 131.2 190.0 L 131.2 211.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="20.0" y="27.8" width="91.5" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="50.8" font-size="13" font-weight="600" fill="#191919">Paper PDF</text>
+<rect x="141.5" y="20.0" width="219.0" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="153.5" y="43.0" font-size="13" font-weight="600" fill="#191919">Font-aware section parsing</text>
+<text x="153.5" y="58.5" font-size="11.5" fill="#666666">PyMuPDF spans: size, bold</text>
+<rect x="390.5" y="20.0" width="174.0" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="402.5" y="43.0" font-size="13" font-weight="600" fill="#191919">Section-aware chunks</text>
+<text x="402.5" y="58.5" font-size="11.5" fill="#666666">target 6,800 chars</text>
+<rect x="20.0" y="124.2" width="144.0" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="147.2" font-size="13" font-weight="600" fill="#191919">Review statement</text>
+<rect x="194.0" y="116.5" width="203.2" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="206.0" y="139.5" font-size="13" font-weight="600" fill="#191919">Dense + BM25, RRF</text>
+<text x="206.0" y="155.0" font-size="11.5" fill="#666666">bge-large-en-v1.5 embeddings</text>
+<rect x="427.2" y="116.5" width="159.0" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="439.2" y="139.5" font-size="13" font-weight="600" fill="#191919">Rerank, keep top 5</text>
+<text x="439.2" y="155.0" font-size="11.5" fill="#666666">bge-reranker-v2-m3</text>
+<rect x="20.0" y="213.0" width="222.4" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="32.0" y="236.0" font-size="13" font-weight="600" fill="#191919">Qwen2.5-3B + QLoRA</text>
+<text x="32.0" y="251.5" font-size="11.5" fill="#666666">3 adapters (3 seeds), greedy</text>
+<text x="32.0" y="267.0" font-size="11.5" fill="#666666">class-balanced training sampler</text>
+<rect x="272.4" y="220.8" width="126.4" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="284.4" y="243.8" font-size="13" font-weight="600" fill="#191919">Majority vote</text>
+<text x="284.4" y="259.2" font-size="11.5" fill="#666666">fixed seed order</text>
+<rect x="428.8" y="228.5" width="114.0" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="440.8" y="251.5" font-size="13" font-weight="600" fill="#191919">1 of 5 types</text>
+<rect x="20" y="295.0" width="16" height="11" rx="2" fill="#f1f6fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="42" y="305.0" font-size="11" fill="#666666">implemented in this project</text>
+<rect x="230" y="295.0" width="16" height="11" rx="2" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.2"/>
+<text x="252" y="305.0" font-size="11" fill="#666666">data in / out</text>
+</svg>

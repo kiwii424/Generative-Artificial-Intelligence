@@ -1,11 +1,11 @@
-# Experiment Log — RAG Pipeline
+# Experiment log: RAG pipeline
 
 The experimental progression of the retrieval-augmented QA pipeline, including the negative results. All scores use the official metrics.
 
-- **Evidence score**: `sum(max ROUGE-L(span, golden evidences)) / K`, where `K` is the number of submitted evidence spans. Dividing by `K` rather than by the number of golden evidences means filler spans actively hurt, so the score rewards few precise spans.
-- **Answer correctness**: binary LLM-judge verdict per paper, out of 100 over the hidden test set.
+- Evidence score: `sum(max ROUGE-L(span, golden evidences)) / K`, where `K` is the number of submitted evidence spans. Dividing by `K` rather than by the number of golden evidences means filler spans hurt, so the score rewards few precise spans.
+- Answer correctness: binary LLM-judge verdict per paper, out of 100 over the hidden test set.
 
-A faithfulness constraint applies throughout: the evidence submitted for scoring must be exactly the context shown to the answering LLM. Several experiments below exist to measure the cost of honoring that constraint.
+A faithfulness constraint applies throughout: the evidence submitted for scoring must be exactly the context shown to the answering LLM. Several experiments below measure what that constraint costs.
 
 ## Score progression (hidden test set)
 
@@ -22,7 +22,7 @@ The final system reaches 65/100 correctness and 0.32 evidence, against baselines
 
 ## What the final configuration does
 
-Sentence-based parent–child chunking sized from the data: golden evidence spans have median 216 / P75 383 characters, so child chunks target 200 chars (max 350) with 2-sentence overlap, and parent windows (~1200 chars) provide reranker and LLM context.
+Sentence-based parent-child chunking sized from the data: golden evidence spans have median 216 / P75 383 characters, so child chunks target 200 chars (max 350) with 2-sentence overlap, and parent windows (~1200 chars) provide reranker and LLM context.
 
 Hybrid retrieval fuses FAISS dense search (`Snowflake/snowflake-arctic-embed-l-v2.0`) and BM25 with Reciprocal Rank Fusion (k=60), then reranks with the `BAAI/bge-reranker-v2-m3` cross-encoder plus section boosting (+1.5 for sections matched by query routing).
 
@@ -34,7 +34,7 @@ Generation guards: question-type classification (number / list / yesno / reason 
 
 ## Embedder / reranker ablation (public split)
 
-Systematic sweep via `ablation_study.py` over chunk sizes, overlap, parent windows, thresholds, section boost, RRF depth, and model combinations. Top configurations by evidence score at n=100:
+`ablation_study.py` sweeps chunk sizes, overlap, parent windows, thresholds, section boost, RRF depth, and model combinations. Top configurations by evidence score at n=100:
 
 | Embedder | Reranker | Evidence (n=100) |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ The arctic-embed + v2-m3 pair won and was adopted. Correct per-model query and p
 
 A length-preference bonus in evidence refinement, on the hypothesis that longer spans overlap golden evidence more, gave evidence 0.2491 and correctness 50, worse on both. The cross-encoder is already well calibrated, so a length bonus just promoted mediocre long spans over short factual ones.
 
-Adaptive K starting at K=1, submitting a single span when the LLM can already answer and expanding one span at a time otherwise, raised evidence by +0.044 on the public split but dropped correctness by 9 papers on the hidden set. The weak-answer detector (a ≥40% content-token grounding check) passed many superficially plausible but wrong K=1 answers. The lesson is that under the faithfulness constraint, K ≥ 2 is the floor: one span rarely carries enough context for a 3B model to answer reliably.
+Adaptive K starting at K=1, submitting a single span when the LLM can already answer and expanding one span at a time otherwise, raised evidence by +0.044 on the public split but dropped correctness by 9 papers on the hidden set. The weak-answer detector (a ≥40% content-token grounding check) passed many superficially plausible but wrong K=1 answers. Under the faithfulness constraint, K ≥ 2 is the floor: one span rarely carries enough context for a 3B model to answer reliably.
 
 ## Reproducing the numbers
 

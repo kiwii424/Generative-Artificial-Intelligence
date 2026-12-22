@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1006" height="352" viewBox="0 0 1006 352" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 156.5 53.0 L 184.5 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 408.9 53.0 L 436.9 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 104.0 165.0 L 132.0 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 318.0 165.0 L 346.0 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 514.5 165.0 L 542.5 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 651.7 165.0 L 679.7 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 537.3 86.0 L 537.3 109.0 L 431.2 109.0 L 431.2 137.8" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 726.1 198.0 L 726.1 221.0 L 112.0 221.0 L 112.0 249.8" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 204.0 277.0 L 232.0 277.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 437.2 277.0 L 465.2 277.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 814.9 198.0 L 814.9 221.0 L 741.2 221.0 L 741.2 242.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 826.8 277.0 L 854.8 277.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="20.0" y="35.5" width="136.5" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="58.5" font-size="13" font-weight="600" fill="#191919">Paper full_text</text>
+<rect x="186.5" y="20.0" width="222.4" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="198.5" y="43.0" font-size="13" font-weight="600" fill="#191919">Sentence chunking</text>
+<text x="198.5" y="58.5" font-size="11.5" fill="#666666">~200-char child chunks</text>
+<text x="198.5" y="74.0" font-size="11.5" fill="#666666">parent window up to 1,200 chars</text>
+<rect x="438.9" y="20.0" width="196.8" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="450.9" y="43.0" font-size="13" font-weight="600" fill="#191919">Per-paper index</text>
+<text x="450.9" y="58.5" font-size="11.5" fill="#666666">FAISS (arctic-embed-l-v2.0)</text>
+<text x="450.9" y="74.0" font-size="11.5" fill="#666666">+ BM25</text>
+<rect x="20.0" y="147.5" width="84.0" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="170.5" font-size="13" font-weight="600" fill="#191919">Question</text>
+<rect x="134.0" y="132.0" width="184.0" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="146.0" y="155.0" font-size="13" font-weight="600" fill="#191919">Query expansion</text>
+<text x="146.0" y="170.5" font-size="11.5" fill="#666666">query variants</text>
+<text x="146.0" y="186.0" font-size="11.5" fill="#666666">HyDE passage from the LLM</text>
+<rect x="348.0" y="139.8" width="166.5" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="360.0" y="162.8" font-size="13" font-weight="600" fill="#191919">Dense + BM25 search</text>
+<text x="360.0" y="178.2" font-size="11.5" fill="#666666">top 60 each</text>
+<rect x="544.5" y="139.8" width="107.2" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="556.5" y="162.8" font-size="13" font-weight="600" fill="#191919">RRF fusion</text>
+<text x="556.5" y="178.2" font-size="11.5" fill="#666666">k=60, keep 30</text>
+<rect x="681.7" y="132.0" width="177.6" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="693.7" y="155.0" font-size="13" font-weight="600" fill="#191919">Cross-encoder rerank</text>
+<text x="693.7" y="170.5" font-size="11.5" fill="#666666">bge-reranker-v2-m3</text>
+<text x="693.7" y="186.0" font-size="11.5" fill="#666666">+1.5 for routed sections</text>
+<rect x="20.0" y="251.8" width="184.0" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="32.0" y="274.8" font-size="13" font-weight="600" fill="#191919">Dynamic K</text>
+<text x="32.0" y="290.2" font-size="11.5" fill="#666666">score &gt; 0, cut at gap 2.0</text>
+<rect x="234.0" y="244.0" width="203.2" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="246.0" y="267.0" font-size="13" font-weight="600" fill="#191919">Answer generation</text>
+<text x="246.0" y="282.5" font-size="11.5" fill="#666666">Llama-3.2-3B via OpenRouter</text>
+<text x="246.0" y="298.0" font-size="11.5" fill="#666666">type-aware prompt, IDK retry</text>
+<rect x="467.2" y="251.8" width="158.4" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="479.2" y="274.8" font-size="13" font-weight="600" fill="#191919">Answer</text>
+<text x="479.2" y="290.2" font-size="11.5" fill="#666666">snapped to paper text</text>
+<rect x="655.6" y="244.0" width="171.2" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="667.6" y="267.0" font-size="13" font-weight="600" fill="#191919">Evidence refinement</text>
+<text x="667.6" y="282.5" font-size="11.5" fill="#666666">cross-encoder re-scores</text>
+<text x="667.6" y="298.0" font-size="11.5" fill="#666666">sentences and windows</text>
+<rect x="856.8" y="259.5" width="129.0" height="35.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="868.8" y="282.5" font-size="13" font-weight="600" fill="#191919">Evidence spans</text>
+<rect x="20" y="326.0" width="16" height="11" rx="2" fill="#f1f6fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="42" y="336.0" font-size="11" fill="#666666">implemented in this project</text>
+<rect x="230" y="326.0" width="16" height="11" rx="2" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.2"/>
+<text x="252" y="336.0" font-size="11" fill="#666666">data in / out</text>
+</svg>
