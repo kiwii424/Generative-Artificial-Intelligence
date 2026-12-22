@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="819" height="336" viewBox="0 0 819 336" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 146.4 53.0 L 174.4 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 360.4 53.0 L 388.4 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 587.2 53.0 L 615.2 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 179.0 165.0 L 207.0 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 380.2 165.0 L 408.2 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 607.0 165.0 L 635.0 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 708.0 86.0 L 708.0 109.0 L 99.5 109.0 L 99.5 137.8" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 508.6 244.0 L 508.6 222.0 L 508.6 222.0 L 508.6 200.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="20.0" y="27.8" width="126.4" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="50.8" font-size="13" font-weight="600" fill="#191919">Prompt</text>
+<text x="32.0" y="66.2" font-size="11.5" fill="#666666">(animal, object)</text>
+<rect x="176.4" y="27.8" width="184.0" height="50.5" rx="6" fill="#ffffff" stroke="#8c8c8c" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="188.4" y="50.8" font-size="13" font-weight="600" fill="#191919">CLIP ViT-B/32 text</text>
+<text x="188.4" y="66.2" font-size="11.5" fill="#666666">pooled, cached per prompt</text>
+<rect x="390.4" y="20.0" width="196.8" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="402.4" y="43.0" font-size="13" font-weight="600" fill="#191919">Conditioning MLP</text>
+<text x="402.4" y="58.5" font-size="11.5" fill="#666666">CLIP + animal + object emb.</text>
+<text x="402.4" y="74.0" font-size="11.5" fill="#666666">null emb. at p=0.15 (CFG)</text>
+<rect x="617.2" y="20.0" width="181.5" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="629.2" y="43.0" font-size="13" font-weight="600" fill="#191919">EDM UNet, ~54M params</text>
+<text x="629.2" y="58.5" font-size="11.5" fill="#666666">AdaGN res blocks</text>
+<text x="629.2" y="74.0" font-size="11.5" fill="#666666">attention at 16x16, 8x8</text>
+<rect x="20.0" y="139.8" width="159.0" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="32.0" y="162.8" font-size="13" font-weight="600" fill="#191919">Heun sampler + CFG</text>
+<text x="32.0" y="178.2" font-size="11.5" fill="#666666">Karras sigma schedule</text>
+<rect x="209.0" y="139.8" width="171.2" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="221.0" y="162.8" font-size="13" font-weight="600" fill="#191919">Oversampled pool</text>
+<text x="221.0" y="178.2" font-size="11.5" fill="#666666">w in {2, 3, 4, 5, 6, 8}</text>
+<rect x="410.2" y="132.0" width="196.8" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="422.2" y="155.0" font-size="13" font-weight="600" fill="#191919">Per-pair selection</text>
+<text x="422.2" y="170.5" font-size="11.5" fill="#666666">20 images per prompt</text>
+<text x="422.2" y="186.0" font-size="11.5" fill="#666666">min FID proxy, CLIP-T floor</text>
+<rect x="637.0" y="139.8" width="114.0" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="649.0" y="162.8" font-size="13" font-weight="600" fill="#191919">2,000 images</text>
+<text x="649.0" y="178.2" font-size="11.5" fill="#666666">64x64</text>
+<rect x="402.9" y="244.0" width="211.5" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="414.9" y="267.0" font-size="13" font-weight="600" fill="#191919">Train-set Inception stats</text>
+<text x="414.9" y="282.5" font-size="11.5" fill="#666666">FID proxy reference</text>
+<rect x="20" y="310.5" width="16" height="11" rx="2" fill="#f1f6fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="42" y="320.5" font-size="11" fill="#666666">implemented in this project</text>
+<rect x="230" y="310.5" width="16" height="11" rx="2" fill="#ffffff" stroke="#8c8c8c" stroke-dasharray="3 2" stroke-width="1.2"/>
+<text x="252" y="320.5" font-size="11" fill="#666666">frozen pretrained model</text>
+<rect x="416" y="310.5" width="16" height="11" rx="2" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.2"/>
+<text x="438" y="320.5" font-size="11" fill="#666666">data in / out</text>
+</svg>

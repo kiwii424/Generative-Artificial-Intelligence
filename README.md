@@ -1,26 +1,31 @@
-# Generative AI & Applied ML — Project Portfolio
+# Generative AI projects
 
-A portfolio of six projects across the generative-AI stack: parameter-efficient LLM fine-tuning, retrieval-augmented generation with a deployed service, long-context evidence-grounded classification, a web-scale crawler, and two diffusion image models trained from scratch. Each project takes one concrete task from raw data through modeling and experiments to a measured result on a held-out benchmark, and each has its own README with the method and reproduction steps.
+Six projects on LLM fine-tuning, retrieval-augmented QA, web crawling, and diffusion models trained from scratch, each scored on a hidden test set, a held-out split, or a reference output set.
 
-## Projects
+<table>
+<tr>
+<td width="50%" valign="top"><img src="06-conditional-edm-image-generation/figures/samples_grid.png" alt="10x10 grid of generated 64x64 images, one per animal-object prompt"></td>
+<td width="50%" valign="top"><img src="05-latent-diffusion-face-generation/figures/samples_grid.png" alt="Generated 256x256 face samples"></td>
+</tr>
+<tr>
+<td valign="top"><sub>Project 06: one sample per (animal, object) prompt, 10 animals × 10 objects, 64×64, model trained from scratch.</sub></td>
+<td valign="top"><sub>Project 05: generated 256×256 faces from a latent diffusion model trained from scratch.</sub></td>
+</tr>
+</table>
 
-| #  | Project                                                                   | Problem                                      | Core techniques                                                                                                                                    | Headline result                                    |
-| -- | ------------------------------------------------------------------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 01 | [Pathology MCQA (LoRA)](01-pathology-mcqa-lora)                           | Pathology multiple-choice QA                 | 4-bit LoRA fine-tuning of Llama-3.2-1B, distractor-replacement augmentation, two-stage hard-example mining, majority-vote inference                | **74.86%** hold-out accuracy                       |
-| 02 | [Research-Paper RAG + Service](02-research-paper-rag)                     | Evidence-grounded QA over NLP papers         | Parent–child chunking, FAISS+BM25 hybrid retrieval, RRF, HyDE, cross-encoder reranking, faithful evidence selection; FastAPI + Docker + Cloud Run | **65/100** correctness, **0.32** evidence ROUGE-L |
-| 03 | [Hallucination-Type Classification](03-hallucination-type-classification) | 5-class hallucination typing in peer reviews | PDF section parsing, hybrid retrieval + reranking, QLoRA fine-tuning of Qwen2.5-3B, class-imbalance weighting, 3-seed ensemble                     | **0.7788** macro-F1    |
-| 04 | [PTT Stock Crawler](04-ptt-stock-crawler)                                 | Full-year forum crawling + analytics         | Timestamp binary search, resilient sessioned fetching, multiprocessing, incremental JSONL cache, CLI analytics                                     | **28,558** posts crawled; reproducible eval        |
-| 05 | [Latent Diffusion Face Generation](05-latent-diffusion-face-generation)   | Single-subject face generation               | From-scratch EDM in VAE latent space, measured σ_data, Heun sampler, autoguidance, FID-guided selection, curated data pipeline                    | **FID 6.24** (rank 2)                             |
-| 06 | [Conditional EDM Generation](06-conditional-edm-image-generation)         | CLIP-conditioned 64×64 generation           | From-scratch EDM UNet, measured σ_data, classifier-free guidance, multi-scale oversampling + FID-aware selection                                  | **FID 27.88** (rank 1) / **CLIP-T 0.280**                   |
+| #  | Project | Method | Result |
+| -- | ------- | ------ | ------ |
+| 01 | [Pathology MCQA](01-pathology-mcqa-lora) | 4-bit LoRA on Llama-3.2-1B, two-stage training with hard-example mining | **74.86%** accuracy on a 916-question hold-out (single-stage: 71.11%) |
+| 02 | [Research-paper RAG + service](02-research-paper-rag) | FAISS + BM25 + RRF, HyDE, cross-encoder rerank; FastAPI service on Cloud Run | **65/100** correctness, **0.32** evidence score on the hidden test set (baseline 48/100, 0.26) |
+| 03 | [Hallucination-type classification](03-hallucination-type-classification) | PDF section parsing, hybrid retrieval, QLoRA on Qwen2.5-3B, 3-seed vote | **0.7788** macro-F1 on the hidden test set |
+| 04 | [PTT stock-board crawler](04-ptt-stock-crawler) | Binary search over list pages by URL timestamp, multiprocess fetching | **28,558** posts; set overlap **1.00** with the reference set |
+| 05 | [Latent diffusion faces](05-latent-diffusion-face-generation) | EDM in VAE latent space, autoguidance, FID-guided selection | **FID 6.24**, ranked 2nd (FID is the only metric) |
+| 06 | [Conditional EDM](06-conditional-edm-image-generation) | Hand-written EDM UNet, classifier-free guidance, selection under a CLIP-T floor | **FID 27.88**, ranked 1st on FID (not on the combined score); CLIP-T 0.2800 |
 
-## What this portfolio covers
+Each folder has its own README with the method, results, and the source of every number.
 
-The LLM projects (01, 03) use LoRA and QLoRA to fine-tune 1B–3B models under 4-bit quantization, with completion-only loss, class-imbalance handling, and multi-stage training. The RAG projects (02, 03) build hybrid dense/sparse retrieval with RRF fusion, HyDE, and cross-encoder reranking, and keep the submitted evidence faithful to what the model actually read; project 02 also takes the research pipeline through to a tested, containerized service on Cloud Run. The diffusion projects (05, 06) implement EDM end to end, from preconditioning and EMA through Heun sampling, guidance, and a metric-aware selection step calibrated against an external scorer. Every project measures results on a held-out benchmark and keeps an experiment log that records the changes that did not work, not only the ones that did.
+## What I wrote vs what was provided
 
-## Tech stack
-
-`Python` · `PyTorch` · `Transformers` · `Unsloth` · `PEFT (LoRA/QLoRA)` · `Sentence-Transformers` · `FAISS` · `BM25` · `diffusers` · `OpenRouter` · `FastAPI` · `Docker` · `Google Cloud Run` · `Terraform` · `BeautifulSoup` · `pandas` · `scikit-learn` · `ROUGE` · `CLIP` · `FID`
-
-## Repository layout
-
-Each project directory is independent, with its own README, dependencies, and reproduction steps. Large files (model weights, datasets, generated image sets, virtual environments) are kept out of git; where a weight file is needed to reproduce a result, the project README points to a GitHub Release. The numbers in each README come only from files in that project.
+Provided: task definitions, datasets, hidden test sets and evaluation servers.
+Third-party pretrained models (Llama-3.2-1B, Qwen2.5-3B, embedders and rerankers, the Stable Diffusion VAE, CLIP, Inception) are named in each project README.
+Mine: the modeling, retrieval, crawling, sampling and selection code. Model weights and generated image sets are not in git.

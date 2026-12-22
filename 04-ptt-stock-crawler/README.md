@@ -1,15 +1,15 @@
-# PTT Stock Board Crawler and Article Analytics
+# PTT Stock board crawler and article analytics
 
-A single-file command-line crawler that collects the 2025 posts from the *Stock* board of the PTT bulletin-board system (`https://www.ptt.cc/bbs/Stock`), plus a few analytics built on top of the crawled corpus. To find where 2025 begins and ends, I binary-search the board's paginated list index using the Unix timestamps embedded in article URLs. Article pages are fetched in parallel, and results go into an incremental, deduplicated cache so that follow-up queries don't re-crawl anything. Four subcommands (`crawl`, `push`, `popular`, `keyword`) drive the pipeline. Outputs are checked against a reference set with an intersection-over-union (IoU) matching script.
+A single-file crawler for every 2025 post on the *Stock* board of PTT (`https://www.ptt.cc/bbs/Stock`), with three query subcommands on top of the crawled corpus. It collected **28,558** posts, and its article set matches the reference set with overlap **1.00**.
 
 ## Task
 
 The tool must:
 
-- **Crawl** every 2025 post of the PTT *Stock* board and emit two JSON Lines files: `articles.jsonl` (all articles) and `popular_articles.jsonl` (only "推爆" / heavily up-voted articles). Announcement posts (titles containing `[公告]`) and posts with missing/empty titles or unresolvable URLs are ignored; the list-page title is treated as authoritative.
-- **Push statistics** (`push`): over a date range, report the total number of up-votes (推) and down-votes (噓) and the top-10 users by count for each.
-- **Popular-article image extraction** (`popular`): over a date range, report the number of 推爆 articles and every image URL found in their bodies and comments.
-- **Keyword-filtered image extraction** (`keyword`): over a date range, find articles whose body contains a keyword and collect every image URL in those articles.
+- Crawl every 2025 post of the PTT *Stock* board and emit two JSON Lines files: `articles.jsonl` (all articles) and `popular_articles.jsonl` (only "推爆" / heavily up-voted articles). Announcement posts (titles containing `[公告]`) and posts with missing/empty titles or unresolvable URLs are ignored; the list-page title is treated as authoritative.
+- Push statistics (`push`): over a date range, report the total number of up-votes (推) and down-votes (噓) and the top-10 users by count for each.
+- Popular-article image extraction (`popular`): over a date range, report the number of 推爆 articles and every image URL found in their bodies and comments.
+- Keyword-filtered image extraction (`keyword`): over a date range, find articles whose body contains a keyword and collect every image URL in those articles.
 
 Everything runs from a single-file CLI (`main.py`) with the four subcommands above.
 
@@ -41,54 +41,14 @@ Local crawl snapshot (in the gitignored `outputs/` directory):
 Validation of that snapshot against `reference_outputs/` via `eval.py`:
 
 - `crawl`: article-set and popular-article-set overlap ratio **1.00** (threshold 0.95).
-- `keyword` (`0504`–`0831`, keyword `台股`): image-URL overlap ratio **0.99** (threshold 0.95).
+- `keyword` (`0504` to `0831`, keyword `台股`): image-URL overlap ratio **0.99** (threshold 0.95).
 
 The article counts come from line counts on the output files, and the overlap ratios are what `eval.py` reports.
 
-## Usage
+## How to run
 
-Install dependencies and crawl first, then run the query subcommands. All commands read and write files relative to the current working directory, and date arguments use the `MMDD` format.
+`pip install -r requirements.txt && python main.py crawl && python eval.py reference_outputs outputs`. The query subcommands take `MMDD` dates, for example `python main.py push 0304 0430` or `python main.py keyword 0504 0831 台股`.
 
-```bash
-pip install -r requirements.txt
+## What I wrote vs what was provided
 
-# 1) Crawl all 2025 Stock-board articles -> articles.jsonl, popular_articles.jsonl
-python main.py crawl
-
-# 2) Push/boo statistics over a date range (start end, MMDD)
-python main.py push 0304 0430          # -> push_0304_0430.json
-
-# 3) Popular-article image URLs over a date range
-python main.py popular 0401 0731       # -> popular_0401_0731.json
-
-# 4) Keyword-filtered image URLs over a date range
-python main.py keyword 0504 0831 台股  # -> keyword_0504_0831_台股.json
-```
-
-Validate produced outputs against the reference set:
-
-```bash
-python eval.py reference_outputs outputs
-```
-
-## Repository layout
-
-```text
-04-ptt-stock-crawler/
-├── main.py                 # single-file CLI: crawl / push / popular / keyword
-├── eval.py                 # IoU-style output validator
-├── requirements.txt        # Python dependencies
-├── reference_outputs/      # small reference set used by eval.py (tracked)
-│   ├── articles.jsonl
-│   ├── popular_articles.jsonl
-│   ├── push_0304_0430.json
-│   ├── popular_0401_0731.json
-│   └── keyword_0504_0831_台股.json
-└── outputs/                # crawl snapshot + query results (gitignored, regenerated)
-```
-
-Large or machine-specific artifacts are gitignored: `outputs/` (crawl snapshot), `.crawl_cache.jsonl` (article cache), `images/`, the virtual environment, and `__pycache__/`.
-
-## Notes
-
-When running large crawls, keep the per-request timeout and exponential backoff on HTTP 429 and server errors in place so the crawler waits instead of hammering the site on retries; the article cache also means a finished crawl doesn't get repeated. Please respect the source site's terms of service and apply reasonable rate limiting.
+`main.py` is mine. The task definition and `reference_outputs/` came with the task. The crawl snapshot (`outputs/`) and the article cache (`.crawl_cache.jsonl`) are not in git. The retry backoff on HTTP 429 and server errors keeps re-runs from hammering the site.
