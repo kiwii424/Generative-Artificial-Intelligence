@@ -14,8 +14,6 @@ venv/
 !.env.example
 
 # Editor / agent local files
-.claude/
-CLAUDE.md
 
 # Large local artifacts
 *.zip

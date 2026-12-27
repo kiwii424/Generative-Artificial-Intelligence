@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="887" height="240" viewBox="0 0 887 240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8c8c8c"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<path d="M 179.0 53.0 L 207.0 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 341.8 53.0 L 369.8 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 560.8 53.0 L 588.8 53.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 229.6 165.0 L 257.6 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 475.6 165.0 L 503.6 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 715.2 165.0 L 743.2 165.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<path d="M 707.8 86.0 L 707.8 109.0 L 124.8 109.0 L 124.8 130.0" fill="none" stroke="#8c8c8c" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="20.0" y="27.8" width="159.0" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="32.0" y="50.8" font-size="13" font-weight="600" fill="#191919">9,158 labeled MCQs</text>
+<text x="32.0" y="66.2" font-size="11.5" fill="#666666">dataset/dataset.csv</text>
+<rect x="209.0" y="20.0" width="132.8" height="66.0" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="221.0" y="43.0" font-size="13" font-weight="600" fill="#191919">80/10/10 split</text>
+<text x="221.0" y="58.5" font-size="11.5" fill="#666666">7,326 train</text>
+<text x="221.0" y="74.0" font-size="11.5" fill="#666666">916 val, 916 test</text>
+<rect x="371.8" y="20.0" width="189.0" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="383.8" y="43.0" font-size="13" font-weight="600" fill="#191919">Distractor replacement</text>
+<text x="383.8" y="58.5" font-size="11.5" fill="#666666">resample 3 wrong options</text>
+<text x="383.8" y="74.0" font-size="11.5" fill="#666666">train set -&gt; 14,652</text>
+<rect x="590.8" y="20.0" width="234.0" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="602.8" y="43.0" font-size="13" font-weight="600" fill="#191919">Stage 1: completion-only SFT</text>
+<text x="602.8" y="58.5" font-size="11.5" fill="#666666">Llama-3.2-1B, 4-bit, LoRA r=256</text>
+<text x="602.8" y="74.0" font-size="11.5" fill="#666666">LR 3e-5, 2 epochs</text>
+<rect x="20.0" y="132.0" width="209.6" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="32.0" y="155.0" font-size="13" font-weight="600" fill="#191919">Hard-example mining</text>
+<text x="32.0" y="170.5" font-size="11.5" fill="#666666">greedy predict on 7,326 train</text>
+<text x="32.0" y="186.0" font-size="11.5" fill="#666666">wrong = hard, right = easy</text>
+<rect x="259.6" y="132.0" width="216.0" height="66.0" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="271.6" y="155.0" font-size="13" font-weight="600" fill="#191919">Stage 2 retrain</text>
+<text x="271.6" y="170.5" font-size="11.5" fill="#666666">hard x2 + easy (up to 3x hard)</text>
+<text x="271.6" y="186.0" font-size="11.5" fill="#666666">LR 5e-7, 2 epochs</text>
+<rect x="505.6" y="139.8" width="209.6" height="50.5" rx="6" fill="#f1f6fd" stroke="#257de0" stroke-width="1.3"/>
+<text x="517.6" y="162.8" font-size="13" font-weight="600" fill="#191919">Majority vote</text>
+<text x="517.6" y="178.2" font-size="11.5" fill="#666666">5 samples per question, T=0.7</text>
+<rect x="745.2" y="139.8" width="121.5" height="50.5" rx="6" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.3"/>
+<text x="757.2" y="162.8" font-size="13" font-weight="600" fill="#191919">Answer letter</text>
+<text x="757.2" y="178.2" font-size="11.5" fill="#666666">A / B / C / D</text>
+<rect x="20" y="214.0" width="16" height="11" rx="2" fill="#f1f6fd" stroke="#257de0" stroke-width="1.2"/>
+<text x="42" y="224.0" font-size="11" fill="#666666">implemented in this project</text>
+<rect x="230" y="214.0" width="16" height="11" rx="2" fill="#ffffff" stroke="#b3b3b3" stroke-width="1.2"/>
+<text x="252" y="224.0" font-size="11" fill="#666666">data in / out</text>
+</svg>
